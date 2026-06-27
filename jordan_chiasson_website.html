@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jordan Chiasson | Militaria Collector & Traveling Museum</title>
+  <style>
+    :root {
+      --bg: #111217;
+      --panel: #1b1d25;
+      --text: #f3f3f0;
+      --muted: #c9c9c2;
+      --accent: #d71920;
+      --accent-2: #ffffff;
+      --line: rgba(255,255,255,0.14);
+      --shadow: 0 20px 55px rgba(0,0,0,0.35);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top left, #2b2d35 0, var(--bg) 36rem);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(17, 18, 23, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 3px;
+    }
+
+    .nav-links a:hover { border-color: var(--accent); color: var(--text); }
+
+    .hero {
+      padding: 78px 0 58px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 8vw, 5.8rem);
+      line-height: 0.95;
+      margin: 0 0 22px;
+      letter-spacing: -0.06em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 1.16rem;
+      margin: 0 0 30px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 28px 0;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 13px;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--accent);
+      color: white;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 12px 35px rgba(215,25,32,0.24);
+    }
+
+    .button.secondary {
+      background: transparent;
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .portrait-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .portrait-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: calc(var(--radius) - 8px);
+      display: block;
+    }
+
+    .quote {
+      margin-top: 16px;
+      padding: 18px;
+      border-left: 4px solid var(--accent);
+      background: rgba(0,0,0,0.18);
+      border-radius: 12px;
+      font-size: 1.05rem;
+    }
+
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin: 0 0 18px;
+      letter-spacing: -0.04em;
+    }
+
+    h3 { margin-top: 0; }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 780px;
+      font-size: 1.08rem;
+      margin-bottom: 26px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+    }
+
+    .card p { color: var(--muted); }
+
+    .story {
+      columns: 2 360px;
+      column-gap: 42px;
+      color: var(--muted);
+    }
+
+    .story p { margin-top: 0; break-inside: avoid; }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding: 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .year {
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    .links-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .links-list a {
+      display: block;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      text-decoration: none;
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .contact-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .contact-box a { color: var(--text); font-weight: 800; }
+
+    footer {
+      padding: 36px 0;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .contact-panel { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 6px; }
+      nav { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <div class="brand">Jordan Chiasson</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#museum">Traveling Museum</a>
+          <a href="#story">Helmet Story</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Militaria Collector • Traveling Museum • Presentations</div>
+          <h1>Jordan Chiasson</h1>
+          <p>Jordan collects militaria and shares Canadian military history through hands-on presentations for schools, universities, and community groups.</p>
+          <div class="tags" aria-label="Site highlights">
+            <span class="tag">Any nation, any regime</span>
+            <span class="tag">World War I artifacts</span>
+            <span class="tag">World War II artifacts</span>
+            <span class="tag">Veteran remembrance</span>
+          </div>
+          <div class="buttons">
+            <a class="button" href="mailto:chiasson.jordan@gmail.com">Email Jordan</a>
+            <a class="button secondary" href="tel:+15063780449">Call 1 (506) 378-0449</a>
+          </div>
+        </div>
+        <aside class="portrait-card" aria-label="Jordan Chiasson portrait">
+          <img src="https://static.wixstatic.com/media/7be6df_0cfc391b66d045aba1fd65ec265706ad~mv2.jpg/v1/fill/w_600,h_600,al_c,q_85/42349574_10160916733465711_4369420300673.jpg" alt="Jordan Chiasson standing near Canadian flags" />
+          <div class="quote">“Keeping history alive helps the next generation remember what Canadian veterans did for our country.”</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2>About Jordan</h2>
+        <p class="section-intro">Jordan began volunteering with veterans at age 14 in Bathurst, New Brunswick. That experience sparked years of remembrance work, collecting, and public education.</p>
+        <div class="story">
+          <p>Right from the age of 14, Jordan started volunteering at a veterans hospital in his hometown of Bathurst, NB. He would spend a few hours there after school a few times a week. This sparked something in him. Ever since, he has worked to help remember Canadian veterans.</p>
+          <p>At only 27, he had already volunteered for the Royal Canadian Legion poppy campaign for over five years. He was also the organizer of the Veterans Voices of Canada Flags of Remembrance event in both Riverview and Bathurst from 2016 to 2018.</p>
+          <p>The Flags of Remembrance event honoured the 128,000 Canadian soldiers killed or missing in action since the Boer War. To represent this, 128 flags were flown. Most had plaques sponsored by family members or corporations to honour a particular veteran or group of veterans.</p>
+          <p>Every year, funds raised from the event were donated to local organizations involving veterans.</p>
+          <p>Jordan is a dedicated collector of militaria. He believes it is important to keep history alive and remember what happened so it is not forgotten.</p>
+          <p>For years, he has delivered presentations in elementary schools, high schools, and universities across the province. He gives youth the chance to see and touch artifacts from World War I and World War II, including helmets, uniforms, medals, newspapers, books, posters, and more.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="museum">
+      <div class="container">
+        <h2>Traveling Museum and Presentations</h2>
+        <p class="section-intro">Jordan’s traveling museum brings military history into classrooms and community spaces. The goal is simple: make remembrance real, personal, and hands-on.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Militaria Collection</h3>
+            <p>Artifacts include helmets, uniforms, medals, newspapers, books, posters, and other items connected to World War I and World War II.</p>
+          </article>
+          <article class="card">
+            <h3>School Presentations</h3>
+            <p>Jordan has presented in elementary schools, high schools, and universities across the province.</p>
+          </article>
+          <article class="card">
+            <h3>Remembrance Work</h3>
+            <p>His work supports remembrance, veteran recognition, and education for future generations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container">
+        <h2>The George Johnston Helmet Story</h2>
+        <p class="section-intro">In 2014, Jordan bought a helmet from a surplus store in Memramcook. Initials and a number were engraved inside. That discovery led him to the veteran who had worn it.</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="year">2014</div>
+            <div>
+              <h3>A helmet is found</h3>
+              <p>Jordan bought a helmet at a surplus store in Memramcook. After seeing initials and a number inside, he began researching who it belonged to.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="year">After research</div>
+            <div>
+              <h3>The owner is identified</h3>
+              <p>Jordan identified the helmet as belonging to George Johnston, a Second World War veteran. George was still alive and lived about an hour away in Norton, NB.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="year">Next day</div>
+            <div>
+              <h3>The helmet is returned</h3>
+              <p>Jordan drove to George Johnston’s home and returned the helmet to him.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="year">2015</div>
+            <div>
+              <h3>George’s wish</h3>
+              <p>George Johnston passed away in February 2015. His family shared that he wanted the helmet returned to Jordan. Since then, Jordan attends the Remembrance Day service in Norton with George’s family every year in his honour.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="links-list" aria-label="News articles">
+          <a href="https://www.cbc.ca/news/canada/new-brunswick/second-world-war-soldier-reunited-with-helmet-after-70-years-1.2544415" target="_blank" rel="noopener">CBC News article about the Second World War soldier reunited with his helmet</a>
+          <a href="https://atlantic.ctvnews.ca/dying-wish-vet-leaves-d-day-helmet-to-man-who-found-it-in-surplus-store-1.2300254" target="_blank" rel="noopener">CTV News article about the veteran’s dying wish and the D-Day helmet</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="section-intro">Jordan is always looking to add to his collection and connect with people who care about remembrance and military history.</p>
+        <div class="contact-panel">
+          <div class="contact-box">
+            <h3>Phone</h3>
+            <p><a href="tel:+15063780449">1 (506) 378-0449</a></p>
+          </div>
+          <div class="contact-box">
+            <h3>Email</h3>
+            <p><a href="mailto:chiasson.jordan@gmail.com">chiasson.jordan@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="links-list">
+          <a href="https://jordanchiasson.wixsite.com/jordanchiasson" target="_blank" rel="noopener">Original Wix website</a>
+          <a href="https://www.instagram.com/jcmilitaria/" target="_blank" rel="noopener">jcmilitaria on Instagram</a>
+          <a href="https://www.facebook.com/search/top?q=Jordan%20Chiasson" target="_blank" rel="noopener">Jordan Chiasson on Facebook</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Jordan Chiasson. Militaria Collector, Traveling Museum, and Presentations.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
